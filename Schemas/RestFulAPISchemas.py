@@ -16,12 +16,12 @@ class RequestCreateObjectsSchema(BaseModel):
 class ResponseCreateObjectsSchema(ResponseObjectsSchema):
     model_config = ConfigDict(populate_by_name=True)
 
-    created_at: datetime = Field(alias="createdAt")
+    created_at: int = Field(alias="createdAt")
 
 class ResponseUpdateObjectsSchema(ResponseObjectsSchema):
     model_config = ConfigDict(populate_by_name=True)
 
-    updated_at: datetime = Field(alias="updatedAt")
+    updated_at: int = Field(alias="updatedAt")
 
 
 class DataPatch(BaseModel):
