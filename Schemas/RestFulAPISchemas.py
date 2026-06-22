@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field, ConfigDict
 class ResponseObjectsSchema(BaseModel):
         id: str
         name: str
-        data: dict[str, Any] | None
+        data: dict[str, Any] | list[Any] | None
 
 
 class RequestCreateObjectsSchema(BaseModel):

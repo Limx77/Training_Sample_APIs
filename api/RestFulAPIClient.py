@@ -18,8 +18,8 @@ class RestFulAPIClient(ApiClient):
         response.raise_for_status()
         return ResponseObjectsSchema.model_validate_json(response.text)
 
-    def create_object_api(self)->Response:
-        return self.client.post(f"/objects", json=fake_request_body().model_dump(by_alias=True))
+    def create_object_api(self, body = fake_request_body().model_dump(by_alias=True))->Response:
+        return self.client.post(f"/objects", json=body)
 
     def create_object(self)-> ResponseCreateObjectsSchema:
         response = self.create_object_api()
