@@ -21,6 +21,11 @@ def assert_is_true(actual: Any):
         f"Expected true value but got: {actual}"
     )
 
+def assert_is_false(actual: Any):
+    assert not actual, (
+        f"Expected empty value but got: {actual}"
+    )
+
 def assert_not_equal(actual: Any, expected: Any, name: str= None):
     assert actual != expected, (
         f"Incorrect value: {name}"
