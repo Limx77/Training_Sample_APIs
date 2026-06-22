@@ -38,7 +38,7 @@ class RestFulAPIClient(ApiClient):
 
     def patch_object_api(self, created_user_id_by_me, created_user_body_by_me)-> Response:
         return self.client.patch(f"/objects/{created_user_id_by_me}",headers=headers,
-                                 json=created_user_body_by_me)
+                                 json=created_user_body_by_me.model_dump(by_alias=True))
 
     def patch_object(self, created_user_id_by_me, created_user_body_by_me)-> ResponseUpdateObjectsSchema:
         response = self.patch_object_api(created_user_id_by_me, created_user_body_by_me)

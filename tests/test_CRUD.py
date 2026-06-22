@@ -1,11 +1,16 @@
 import pytest
 from http import HTTPStatus
-from Schemas.RestFulAPISchemas import ResponseCreateObjectsSchema, ResponseObjectsSchema, ResponseUpdateObjectsSchema
+from Schemas.RestFulAPISchemas import ResponseCreateObjectsSchema, ResponseObjectsSchema, ResponseUpdateObjectsSchema, \
+    DeleteObjectSchema
 from assertions.base import assert_status_code
 from assertions.create_object import assert_create_object_response
+from assertions.delete_object import assert_delete_object
 from assertions.get_object import assert_get_object
+from assertions.patch_object import assert_patch_object
 from assertions.schema import validate_json_schema
 from assertions.update_object import assert_update_object
+from utilites.fake_data import fake_request_body
+
 
 @pytest.mark.smoke
 class TestCRUD:
@@ -17,7 +22,6 @@ class TestCRUD:
         assert_create_object_response(response_data)
 
         validate_json_schema(response.json(), response_data.model_json_schema())
-
 
 
     def test_get_object(self, api_client):
@@ -41,19 +45,25 @@ class TestCRUD:
 
         validate_json_schema(response.json(), response_data.model_json_schema())
 
-    #
-    #
-    # def test_patch_object(api_client):
-    #     created = api_client.create_object()
-    #
-    #     patched = api_client.patch_object(created.id)
-    #
-    #     assert patched.id == created.id
-    #
-    #
-    # def test_delete_object(api_client):
-    #     created = api_client.create_object()
-    #
-    #     deleted = api_client.delete_object(created.id)
-    #
-    #     assert "deleted" in deleted.message.lower()
+
+    def test_patch_object(self, api_client):
+        created = api_client.create_object()
+        response = api_client.patch_object_api(created.id, fake_request_body())
+        response_data = ResponseUpdateObjectsSchema.model_validate_json(response.text)
+
+        assert_status_code(response.status_code, HTTPStatus.OK)
+        assert_patch_object(created, response_data)
+
+        validate_json_schema(response.json(), response_data.model_json_schema())
+
+
+    def test_delete_object(self, api_client):
+        created = api_client.create_object()
+        response = api_client.delete_object_api(created.id)
+        response_data = DeleteObjectSchema.model_validate_json(response.text)
+
+        assert_status_code(response.status_code, HTTPStatus.OK)
+        assert_delete_object(response_data, created.id)
+
+        validate_json_schema(response.json(), response_data.model_json_schema())
+
