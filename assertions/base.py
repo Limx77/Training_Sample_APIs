@@ -8,7 +8,7 @@ def assert_status_code(actual: int, expected: int):
     )
 
 
-def assert_equal(actual: Any, expected: Any, name: str):
+def assert_equal(actual: Any, expected: Any, name: str= None):
     assert actual == expected, (
         f"Incorrect value: {name}"
         f"Expected value: {expected}"
