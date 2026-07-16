@@ -3,7 +3,7 @@ from httpx import Response
 from Schemas.RestFulAPISchemas import ResponseObjectsSchema, ResponseCreateObjectsSchema, \
     ResponseUpdateObjectsSchema, DeleteObjectSchema
 from api.api_client import ApiClient
-from api.public_http_builder import get_public_http_builder
+from api.public_http_builder import get_public_http_client
 from utilites.fake_data import fake_request_body
 
 headers={"Content-Type": "application/json"}
@@ -55,5 +55,5 @@ class RestFulAPIClient(ApiClient):
 
 
 
-def get_restful_api_client(client=None):
-    return RestFulAPIClient(client=get_public_http_builder())
+def get_public_restful_api_client():
+    return RestFulAPIClient(client=get_public_http_client())

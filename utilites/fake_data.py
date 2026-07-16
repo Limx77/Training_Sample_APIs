@@ -43,4 +43,11 @@ def fake_request_body():
         data=fake_data_response()
     )
 
+def fake_email():
+    return fake.email()
 
+def fake_password():
+    return fake.password()
+
+def fake_name():
+    return fake.name()

@@ -1,6 +1,6 @@
 from typing import Any
-
-from httpx import Client, URL, QueryParams, Response
+from httpx import Client, URL, Response, Headers
+from httpx._types import QueryParamTypes
 
 
 class ApiClient:
@@ -8,7 +8,7 @@ class ApiClient:
         self.client = client
 
 
-    def get(self, url: URL| str, params: QueryParams | None = None) -> Response:
+    def get(self, url: URL| str,params: QueryParamTypes | None = None) -> Response:
         return self.client.get(url, params=params)
 
     def post(self, url: URL| str, **kwargs: Any) -> Response:
