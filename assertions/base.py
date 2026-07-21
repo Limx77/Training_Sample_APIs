@@ -32,3 +32,8 @@ def assert_not_equal(actual: Any, expected: Any, name: str= None):
         f"Expected value: {expected}"
         f"Actual value: {actual}"
     )
+
+def assert_is_jwt(token: str):
+    parts = token.split(".")
+    assert len(parts) == 3, "Token is not a valid JWT"
+    assert all(parts), "JWT contains empty parts"

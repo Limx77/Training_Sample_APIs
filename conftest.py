@@ -1,6 +1,7 @@
 pytest_plugins = [
     "fixtures.create_client",
-    "fixtures.get_object"
+    "fixtures.get_object",
+    "fixtures.auth_client",
 ]
 """
 Создается глобальный конфтест, благодаря которому при необходимости абсолютно все тесты могу достать нужную фикстуру, если им это необходимо и не нужно думать на иерархией.

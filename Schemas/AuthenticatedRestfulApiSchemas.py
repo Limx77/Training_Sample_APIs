@@ -1,14 +1,14 @@
 from typing import Any
-from pydantic import BaseModel, Field, ConfigDict, RootModel
+from pydantic import BaseModel, Field, ConfigDict, RootModel, EmailStr
 from utilites.fake_data import fake_email, fake_password, fake_name
 
 class UserSchema(BaseModel):
     id: str
-    email: str
+    email: EmailStr
     name: str
 
 class RegisterRequestUserSchema(BaseModel):
-    email: str = Field(default_factory=fake_email)
+    email: EmailStr = Field(default_factory=fake_email)
     password: str = Field(default_factory=fake_password)
     name: str = Field(default_factory=fake_name)
 
