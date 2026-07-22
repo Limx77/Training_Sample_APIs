@@ -1,5 +1,7 @@
 from pydantic import BaseModel, Field, ConfigDict
 
+from utilites.fake_data import fake_name
+
 
 class BaseParamsWithJWT(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
@@ -12,7 +14,7 @@ class GetObjectsOfCollection(BaseParamsWithJWT):
 
 class AddObjectToCollection(BaseParamsWithJWT):
 
-    collection_name: str = Field(alias='collectionName')
+    collection_name: str = Field(alias='collectionName', default_factory=fake_name)
 
 class ReplaceObjectByNew(BaseParamsWithJWT):
 

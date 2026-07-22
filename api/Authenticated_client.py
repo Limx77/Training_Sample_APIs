@@ -59,7 +59,7 @@ class AuthenticatedClientRestfulAPI(ApiClient):
         return ResponseCollectionObjectsSchema.model_validate_json(response.text)
 
     def add_object_to_collection_api(self, params: AddObjectToCollection, request: RequestAddObjectSchema) -> Response:
-        return self.post(f'/collections/{params.collection_name}/objects', json=self._prepare_request(request), params=self._prepare_params(params, exclude={'collection_name'}))
+        return self.post(f'/collections/{params.collection_name}/objects', json=self._prepare_request(request), params=self._prepare_params(params))
 
     def add_object_to_collection(self, params: AddObjectToCollection, request: RequestAddObjectSchema) -> ResponseAddObjectSchema :
         response = self.add_object_to_collection_api(params, request)

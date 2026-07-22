@@ -51,3 +51,26 @@ def fake_password():
 
 def fake_name():
     return fake.name()
+
+import random
+from typing import Any
+
+def fake_data() -> dict[str, Any]:
+    return {
+        "year": random.randint(2018, 2025),
+        "price": round(random.uniform(500, 3000), 2),
+        "CPU model": random.choice([
+            "Intel Core i5",
+            "Intel Core i7",
+            "Intel Core i9",
+            "Apple M1",
+            "Apple M2",
+            "Apple M3",
+        ]),
+        "Hard disk size": random.choice([
+            "256 GB",
+            "512 GB",
+            "1 TB",
+            "2 TB",
+        ]),
+    }

@@ -9,8 +9,8 @@ from assertions.schema import validate_json_schema
 @pytest.mark.get_object_negative
 class TestGetObjectNegativeResponse:
 
-    def test_get_object_with_negative_id(self, api_client, get_wrong_id):
-        response = api_client.get_objects_api(get_wrong_id)
+    def test_get_object_with_negative_id(self, public_restful_api_client, get_wrong_id):
+        response = public_restful_api_client.get_objects_api(get_wrong_id)
         response_data = GetObjectResponse.model_validate_json(response.text)
 
         assert_equal(response.status_code, HTTPStatus.NOT_FOUND)

@@ -19,11 +19,11 @@ class RegisteredUserFixture(BaseModel):
         return self.request.name
 
 @pytest.fixture
-def get_auth_client():
+def auth_client():
     return get_authenticated_client()
 
 @pytest.fixture
-def registered_user(get_auth_client):
+def registered_user(auth_client):
     request = RegisterRequestUserSchema()
-    response = get_auth_client.register_user(request)
+    response = auth_client.register_user(request)
     return RegisteredUserFixture(request= request, response= response)
